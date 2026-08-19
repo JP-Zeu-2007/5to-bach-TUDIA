@@ -1,9 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ztudia · diagnóstico</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <style>
         * {
@@ -20,7 +23,7 @@
             color: #eef2f6;
         }
 
-        /* ---------- SIDEBAR FIJA (oscura, con acentos fucsia) ---------- */
+        /* ---------- SIDEBAR FIJA ---------- */
         .sidebar {
             width: 280px;
             background: #12171f;
@@ -45,7 +48,7 @@
             margin-bottom: 32px;
         }
         .sidebar .logo span {
-            color: #d946ef; /* fucsia */
+            color: #d946ef;
         }
 
         .sidebar .seccion-titulo {
@@ -92,7 +95,6 @@
             flex: 1;
         }
 
-        /* user card — fucsia + oscuro */
         .sidebar .user-card {
             background: #0e131b;
             padding: 14px 16px;
@@ -130,7 +132,7 @@
             margin-top: 2px;
         }
 
-        /* ---------- MAIN (scroll) fondo oscuro ---------- */
+        /* ---------- MAIN ---------- */
         .main {
             margin-left: 280px;
             flex: 1;
@@ -166,7 +168,6 @@
             color: #d946ef;
         }
 
-        /* Continuar card */
         .continuar-card {
             background: #171f2a;
             padding: 18px 24px;
@@ -214,7 +215,6 @@
             color: #7b8799;
         }
 
-        /* módulos grid */
         .modulos-grid {
             display: flex;
             flex-direction: column;
@@ -232,6 +232,7 @@
             border: 1px solid #232b36;
             transition: 0.15s;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
         }
         .modulo-item:hover {
             border-color: #d946ef66;
@@ -275,7 +276,7 @@
             text-align: right;
         }
         .modulo-item .estado .porcentaje.completo {
-            color: #4ade80; /* verde brillante */
+            color: #4ade80;
         }
 
         .modulo-item .progress-bar {
@@ -287,12 +288,11 @@
         }
         .modulo-item .progress-bar .fill {
             height: 100%;
-            background: #4ade80; /* verde */
+            background: #4ade80;
             border-radius: 20px;
             width: 100%;
         }
 
-        /* evaluación general */
         .evaluacion-general {
             margin-top: 24px;
             background: #141b25;
@@ -318,13 +318,6 @@
             border: 1px solid #2f4540;
         }
 
-        .hr-light {
-            border: none;
-            border-top: 1px solid #232b36;
-            margin: 20px 0 16px 0;
-        }
-
-        /* pie de info */
         .footer-info {
             margin-top: 12px;
             color: #5e6a7a;
@@ -338,6 +331,131 @@
             color: #4ade80;
         }
 
+        .btn-evaluar {
+            background: #d946ef22;
+            border: 1px solid #d946ef44;
+            color: #d946ef;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: default;
+        }
+        .btn-evaluar i {
+            margin-right: 6px;
+        }
+
+        /* ========== GALERÍA OVERLAY (pantalla completa) ========== */
+        .galeria-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        .galeria-overlay.abierto {
+            display: flex;
+        }
+
+        .galeria-overlay .cerrar-galeria-overlay {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: none;
+            border: none;
+            color: #f0f3fa;
+            font-size: 36px;
+            cursor: pointer;
+            transition: 0.2s;
+            z-index: 10;
+        }
+        .galeria-overlay .cerrar-galeria-overlay:hover {
+            color: #d946ef;
+            transform: scale(1.1);
+        }
+
+        .galeria-overlay .carousel-container {
+            width: 95%;
+            max-width: 1200px;
+            max-height: 90vh;
+        }
+
+        .galeria-overlay .carousel-item img {
+            width: 100%;
+            height: 80vh;
+            object-fit: contain;
+            background: #0b0e14;
+            border-radius: 8px;
+            cursor: zoom-in;
+            transition: transform 0.3s ease;
+        }
+
+        .galeria-overlay .carousel-item img.zoom-activo {
+            transform: scale(1.8);
+            cursor: zoom-out;
+        }
+
+        .galeria-overlay .carousel-control-prev-icon,
+        .galeria-overlay .carousel-control-next-icon {
+            background-color: rgba(217, 70, 239, 0.4);
+            border-radius: 50%;
+            padding: 25px;
+            background-size: 50%;
+        }
+
+        .galeria-overlay .carousel-control-prev,
+        .galeria-overlay .carousel-control-next {
+            width: 8%;
+            opacity: 0.7;
+        }
+        .galeria-overlay .carousel-control-prev:hover,
+        .galeria-overlay .carousel-control-next:hover {
+            opacity: 1;
+        }
+
+        .galeria-overlay .carousel-indicators [data-bs-target] {
+            background-color: #d946ef;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: none;
+            margin: 0 6px;
+            opacity: 0.5;
+        }
+        .galeria-overlay .carousel-indicators .active {
+            opacity: 1;
+        }
+
+        .galeria-overlay .carousel-indicators {
+            bottom: -40px;
+        }
+
+        .zoom-info {
+            color: #9aa4b6;
+            font-size: 14px;
+            margin-top: 50px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+        .zoom-info i {
+            color: #d946ef;
+            margin-right: 8px;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* responsive */
         @media (max-width: 768px) {
             .sidebar {
                 width: 220px;
@@ -347,14 +465,8 @@
                 margin-left: 220px;
                 padding: 24px 16px;
             }
-            .modulo-item {
-                flex-wrap: wrap;
-                gap: 8px;
-            }
-            .continuar-card {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 14px;
+            .galeria-overlay .carousel-item img {
+                height: 60vh;
             }
         }
         @media (max-width: 550px) {
@@ -364,34 +476,23 @@
             .main {
                 margin-left: 0;
             }
+            .galeria-overlay .carousel-item img {
+                height: 50vh;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- SIDEBAR FIJA · oscura + fucsia -->
+    <!-- SIDEBAR -->
     <aside class="sidebar">
         <div class="logo">ztu<span>dia</span></div>
-
         <div class="seccion-titulo">Secciones</div>
-        <div class="nav-item active">
-            <i class="fas fa-th-large"></i> Dashboard
-        </div>
-        <div class="nav-item">
-            <i class="fas fa-book-open"></i> Mis cursos
-        </div>
-        <div class="nav-item">
-            <i class="fas fa-chart-line"></i> Progreso
-        </div>
-        <div class="nav-item">
-            <i class="fas fa-calendar-alt"></i> Calendario
-        </div>
-        <div class="nav-item">
-            <i class="fas fa-cog"></i> Ajustes
-        </div>
-
+        <div class="nav-item active"><i class="fas fa-th-large"></i> Dashboard</div>
+        <div class="nav-item"><i class="fas fa-book-open"></i> Mis cursos</div>
+        <div class="nav-item"><i class="fas fa-chart-line"></i> Progreso</div>
+        <div class="nav-item"><i class="fas fa-calendar-alt"></i> Calendario</div>
+        <div class="nav-item"><i class="fas fa-cog"></i> Ajustes</div>
         <div class="spacer"></div>
-
-        <!-- usuario: nombre cambiado a "Anónimo" -->
         <div class="user-card">
             <div class="avatar">A</div>
             <div class="user-info">
@@ -411,7 +512,6 @@
             </div>
         </div>
 
-        <!-- Continuar -->
         <div class="continuar-card">
             <div class="left">
                 <i class="fas fa-play-circle"></i>
@@ -425,195 +525,259 @@
             </div>
         </div>
 
-        <!-- Temario -->
         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
             <span style="font-weight: 600; color: #f0f3fa; font-size: 18px;">Temario</span>
             <span style="background: #1e2630; padding: 2px 14px; border-radius: 40px; font-size: 13px; color: #b1bace;">14 módulos</span>
         </div>
 
-        <!-- LISTA DE 14 MÓDULOS · 100% verde -->
+        <!-- LISTA DE MÓDULOS -->
         <div class="modulos-grid">
-            <!-- 1 -->
-            <div class="modulo-item">
-                <div class="modulo-info">
-                    <span class="numero">1</span>
-                    <span class="nombre">Introducción a la Programación Orientada a Objetos</span>
-                </div>
-                <div class="estado">
-                    <span class="detalle">Aprobado: 8 de 10</span>
-                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
-                    <span class="porcentaje completo">100%</span>
-                </div>
-            </div>
-            <!-- 2 -->
-            <div class="modulo-item">
-                <div class="modulo-info">
-                    <span class="numero">2</span>
-                    <span class="nombre">El principio de Abstracción</span>
-                </div>
-                <div class="estado">
-                    <span class="detalle">Aprobado: 6 de 10</span>
-                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
-                    <span class="porcentaje completo">100%</span>
-                </div>
-            </div>
-            <!-- 3 -->
-            <div class="modulo-item">
-                <div class="modulo-info">
-                    <span class="numero">3</span>
-                    <span class="nombre">Lenguaje de Modelado Unificado</span>
-                </div>
-                <div class="estado">
-                    <span class="detalle">Aprobado: 8 de 10</span>
-                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
-                    <span class="porcentaje completo">100%</span>
-                </div>
-            </div>
-            <!-- 4 -->
-            <div class="modulo-item">
-                <div class="modulo-info">
-                    <span class="numero">4</span>
-                    <span class="nombre">Creación de clases y objetos</span>
-                </div>
-                <div class="estado">
-                    <span class="detalle">Aprobado: 7 de 10</span>
-                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
-                    <span class="porcentaje completo">100%</span>
-                </div>
-            </div>
-            <!-- 5 -->
-            <div class="modulo-item">
-                <div class="modulo-info">
-                    <span class="numero">5</span>
-                    <span class="nombre">Uso de clases y objetos</span>
-                </div>
-                <div class="estado">
-                    <span class="detalle">Aprobado: 8 de 10</span>
-                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
-                    <span class="porcentaje completo">100%</span>
-                </div>
-            </div>
-            <!-- 6 -->
-            <div class="modulo-item">
-                <div class="modulo-info">
-                    <span class="numero">6</span>
-                    <span class="nombre">El principio de Encapsulamiento</span>
-                </div>
-                <div class="estado">
-                    <span class="detalle">Aprobado: 7 de 10</span>
-                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
-                    <span class="porcentaje completo">100%</span>
-                </div>
-            </div>
-            <!-- 7 -->
-            <div class="modulo-item">
-                <div class="modulo-info">
-                    <span class="numero">7</span>
-                    <span class="nombre">El principio de Herencia</span>
-                </div>
-                <div class="estado">
-                    <span class="detalle">Aprobado: 6 de 7</span>
-                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
-                    <span class="porcentaje completo">100%</span>
-                </div>
-            </div>
-            <!-- 8 -->
-            <div class="modulo-item">
-                <div class="modulo-info">
-                    <span class="numero">8</span>
-                    <span class="nombre">El principio de Polimorfismo</span>
-                </div>
-                <div class="estado">
-                    <span class="detalle">Aprobado: 7 de 7</span>
-                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
-                    <span class="porcentaje completo">100%</span>
-                </div>
-            </div>
-            <!-- 9 -->
-            <div class="modulo-item">
-                <div class="modulo-info">
-                    <span class="numero">9</span>
-                    <span class="nombre">Manejo de excepciones</span>
-                </div>
-                <div class="estado">
-                    <span class="detalle">Aprobado: 7 de 7</span>
-                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
-                    <span class="porcentaje completo">100%</span>
-                </div>
-            </div>
-            <!-- 10 -->
-            <div class="modulo-item">
-                <div class="modulo-info">
-                    <span class="numero">10</span>
-                    <span class="nombre">Creación de clases y objetos avanzados</span>
-                </div>
-                <div class="estado">
-                    <span class="detalle">Aprobado: 7 de 9</span>
-                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
-                    <span class="porcentaje completo">100%</span>
-                </div>
-            </div>
-            <!-- 11 -->
-            <div class="modulo-item">
-                <div class="modulo-info">
-                    <span class="numero">11</span>
-                    <span class="nombre">Manejo de colecciones y bibliotecas</span>
-                </div>
-                <div class="estado">
-                    <span class="detalle">Aprobado: 0 de 6</span>
-                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
-                    <span class="porcentaje completo">100%</span>
-                </div>
-            </div>
-            <!-- 12 -->
-            <div class="modulo-item">
-                <div class="modulo-info">
-                    <span class="numero">12</span>
-                    <span class="nombre">Introducción a los patrones de diseño</span>
-                </div>
-                <div class="estado">
-                    <span class="detalle">Aprobado: 1 de 7</span>
-                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
-                    <span class="porcentaje completo">100%</span>
-                </div>
-            </div>
-            <!-- 13 -->
-            <div class="modulo-item">
+            <div class="modulo-item"><div class="modulo-info"><span class="numero">1</span><span class="nombre">Introducción a la Programación Orientada a Objetos</span></div><div class="estado"><span class="detalle">Aprobado: 8 de 10</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
+            <div class="modulo-item"><div class="modulo-info"><span class="numero">2</span><span class="nombre">El principio de Abstracción</span></div><div class="estado"><span class="detalle">Aprobado: 6 de 10</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
+            <div class="modulo-item"><div class="modulo-info"><span class="numero">3</span><span class="nombre">Lenguaje de Modelado Unificado</span></div><div class="estado"><span class="detalle">Aprobado: 8 de 10</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
+            <div class="modulo-item"><div class="modulo-info"><span class="numero">4</span><span class="nombre">Creación de clases y objetos</span></div><div class="estado"><span class="detalle">Aprobado: 7 de 10</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
+            <div class="modulo-item"><div class="modulo-info"><span class="numero">5</span><span class="nombre">Uso de clases y objetos</span></div><div class="estado"><span class="detalle">Aprobado: 8 de 10</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
+            <div class="modulo-item"><div class="modulo-info"><span class="numero">6</span><span class="nombre">El principio de Encapsulamiento</span></div><div class="estado"><span class="detalle">Aprobado: 7 de 10</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
+            <div class="modulo-item"><div class="modulo-info"><span class="numero">7</span><span class="nombre">El principio de Herencia</span></div><div class="estado"><span class="detalle">Aprobado: 6 de 7</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
+            <div class="modulo-item"><div class="modulo-info"><span class="numero">8</span><span class="nombre">El principio de Polimorfismo</span></div><div class="estado"><span class="detalle">Aprobado: 7 de 7</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
+            <div class="modulo-item"><div class="modulo-info"><span class="numero">9</span><span class="nombre">Manejo de excepciones</span></div><div class="estado"><span class="detalle">Aprobado: 7 de 7</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
+            <div class="modulo-item"><div class="modulo-info"><span class="numero">10</span><span class="nombre">Creación de clases y objetos avanzados</span></div><div class="estado"><span class="detalle">Aprobado: 7 de 9</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
+            <div class="modulo-item"><div class="modulo-info"><span class="numero">11</span><span class="nombre">Manejo de colecciones y bibliotecas</span></div><div class="estado"><span class="detalle">Aprobado: 0 de 6</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
+            <!-- MÓDULO 12: sin galería (normal) -->
+            <div class="modulo-item"><div class="modulo-info"><span class="numero">12</span><span class="nombre">Introducción a los patrones de diseño</span></div><div class="estado"><span class="detalle">Aprobado: 1 de 7</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
+            <!-- MÓDULO 13: abre galería con imágenes SOLID -->
+            <div class="modulo-item" id="modulo13">
                 <div class="modulo-info">
                     <span class="numero">13</span>
                     <span class="nombre">Principios SOLID</span>
                 </div>
                 <div class="estado">
                     <span class="detalle">Aprobado: 0 de 5</span>
-                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <div class="progress-bar"><div class="fill"></div></div>
                     <span class="porcentaje completo">100%</span>
+                    <span class="btn-evaluar"><i class="fas fa-images"></i> Galería</span>
                 </div>
             </div>
-            <!-- 14 -->
-            <div class="modulo-item">
+            <!-- MÓDULO 14: abre galería con imágenes de Buenas prácticas -->
+            <div class="modulo-item" id="modulo14">
                 <div class="modulo-info">
                     <span class="numero">14</span>
                     <span class="nombre">Buenas prácticas</span>
                 </div>
                 <div class="estado">
                     <span class="detalle">Aprobado: 0 de 7</span>
-                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <div class="progress-bar"><div class="fill"></div></div>
                     <span class="porcentaje completo">100%</span>
+                    <span class="btn-evaluar"><i class="fas fa-images"></i> Galería</span>
                 </div>
             </div>
         </div>
 
-        <!-- Evaluación general -->
         <div class="evaluacion-general">
             <span class="label">Evaluación general</span>
             <span class="promedio">100% · 14/14</span>
         </div>
-
-        <!-- footer info -->
         <div class="footer-info">
             <span><i class="far fa-check-circle"></i> 14 módulos completados</span>
             <span><i class="far fa-clock"></i> Última actividad: hoy</span>
         </div>
     </main>
+
+    <!-- ========== GALERÍA OVERLAY 1 (Módulo 13 - SOLID) ========== -->
+    <div class="galeria-overlay" id="galeriaOverlay13">
+        <button class="cerrar-galeria-overlay" id="cerrarOverlay13"><i class="fas fa-times"></i></button>
+        <div class="carousel-container">
+            <div id="carouselGaleria13" class="carousel slide" data-bs-ride="false">
+                <div class="carousel-indicators" id="indicadores13"></div>
+                <div class="carousel-inner" id="carouselInner13"></div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselGaleria13" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselGaleria13" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+            </div>
+        </div>
+        <div class="zoom-info">
+            <i class="fas fa-mouse-pointer"></i> Haz clic en la imagen para hacer zoom
+        </div>
+    </div>
+
+    <!-- ========== GALERÍA OVERLAY 2 (Módulo 14 - Buenas prácticas) ========== -->
+    <div class="galeria-overlay" id="galeriaOverlay14">
+        <button class="cerrar-galeria-overlay" id="cerrarOverlay14"><i class="fas fa-times"></i></button>
+        <div class="carousel-container">
+            <div id="carouselGaleria14" class="carousel slide" data-bs-ride="false">
+                <div class="carousel-indicators" id="indicadores14"></div>
+                <div class="carousel-inner" id="carouselInner14"></div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselGaleria14" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselGaleria14" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+            </div>
+        </div>
+        <div class="zoom-info">
+            <i class="fas fa-mouse-pointer"></i> Haz clic en la imagen para hacer zoom
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script>
+        (function() {
+            // ========== CONFIGURACIÓN DE GALERÍAS ==========
+            const galerias = [
+                {
+                    id: 13,
+                    nombre: 'SOLID',
+                    imagenes: [
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1787111301/5_y8gvux.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1787111301/4_x05pr9.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1787111300/1_s1sxqo.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1787111300/2_indppj.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1787111300/3_bv1fqx.jpg"
+                    ],
+                    overlayId: 'galeriaOverlay13',
+                    cerrarId: 'cerrarOverlay13',
+                    carouselId: 'carouselGaleria13',
+                    innerId: 'carouselInner13',
+                    indicadoresId: 'indicadores13',
+                    moduloId: 'modulo13'
+                },
+                {
+                    id: 14,
+                    nombre: 'Buenas prácticas',
+                    imagenes: [
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1787109717/10_grffyb.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1787109716/9_mz0qrh.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1787109716/4_vlyd0x.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1787109716/5_yvxsho.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1787109715/3_tdvnd3.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1787109715/8_otspwa.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1787109715/2_eebnmv.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1787109714/1_thcqmt.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1787109714/7_mjpvti.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1787109714/6_wrqbjt.jpg"
+                    ],
+                    overlayId: 'galeriaOverlay14',
+                    cerrarId: 'cerrarOverlay14',
+                    carouselId: 'carouselGaleria14',
+                    innerId: 'carouselInner14',
+                    indicadoresId: 'indicadores14',
+                    moduloId: 'modulo14'
+                }
+            ];
+
+            // Función para construir un carrusel dentro de un overlay
+            function buildGaleria(config) {
+                const overlay = document.getElementById(config.overlayId);
+                const cerrarBtn = document.getElementById(config.cerrarId);
+                const modulo = document.getElementById(config.moduloId);
+                const inner = document.getElementById(config.innerId);
+                const indicadores = document.getElementById(config.indicadoresId);
+
+                let carouselInstance = null;
+
+                // Construir el carrusel
+                function buildCarousel() {
+                    inner.innerHTML = '';
+                    indicadores.innerHTML = '';
+
+                    config.imagenes.forEach((url, idx) => {
+                        // Indicador
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.setAttribute('data-bs-target', '#' + config.carouselId);
+                        btn.setAttribute('data-bs-slide-to', idx);
+                        if (idx === 0) {
+                            btn.className = 'active';
+                            btn.setAttribute('aria-current', 'true');
+                        }
+                        btn.setAttribute('aria-label', `Slide ${idx + 1}`);
+                        indicadores.appendChild(btn);
+
+                        // Item
+                        const div = document.createElement('div');
+                        div.className = `carousel-item ${idx === 0 ? 'active' : ''}`;
+                        const img = document.createElement('img');
+                        img.src = url;
+                        img.className = 'd-block w-100';
+                        img.alt = `Imagen ${idx + 1} - ${config.nombre}`;
+                        img.loading = 'lazy';
+                        // Click para zoom en la imagen
+                        img.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            this.classList.toggle('zoom-activo');
+                            this.style.cursor = this.classList.contains('zoom-activo') ? 'zoom-out' : 'zoom-in';
+                        });
+                        div.appendChild(img);
+                        inner.appendChild(div);
+                    });
+                }
+
+                // Abrir galería
+                function abrirGaleria() {
+                    overlay.classList.add('abierto');
+                    document.body.style.overflow = 'hidden';
+
+                    if (carouselInstance) {
+                        carouselInstance.dispose();
+                    }
+                    carouselInstance = new bootstrap.Carousel(document.getElementById(config.carouselId), {
+                        interval: false,
+                        wrap: true,
+                        keyboard: true
+                    });
+
+                    // Resetear zooms
+                    document.querySelectorAll(`#${config.innerId} img`).forEach(img => {
+                        img.classList.remove('zoom-activo');
+                        img.style.cursor = 'zoom-in';
+                    });
+                }
+
+                function cerrarGaleria() {
+                    overlay.classList.remove('abierto');
+                    document.body.style.overflow = '';
+                    if (carouselInstance) {
+                        carouselInstance.dispose();
+                        carouselInstance = null;
+                    }
+                }
+
+                // Eventos
+                modulo.addEventListener('click', abrirGaleria);
+                cerrarBtn.addEventListener('click', cerrarGaleria);
+
+                // Cerrar con Escape
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && overlay.classList.contains('abierto')) {
+                        cerrarGaleria();
+                    }
+                });
+
+                // Cerrar al hacer clic en el fondo
+                overlay.addEventListener('click', function(e) {
+                    if (e.target === overlay) {
+                        cerrarGaleria();
+                    }
+                });
+
+                // Inicializar
+                buildCarousel();
+            }
+
+            // Construir todas las galerías
+            galerias.forEach(config => buildGaleria(config));
+
+        })();
+    </script>
 </body>
 </html>
