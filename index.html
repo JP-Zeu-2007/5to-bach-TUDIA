@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ztudia · diagnóstico</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #0b0e14;
+            display: flex;
+            min-height: 100vh;
+            color: #eef2f6;
+        }
+
+        /* ---------- SIDEBAR FIJA (oscura, con acentos fucsia) ---------- */
+        .sidebar {
+            width: 280px;
+            background: #12171f;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            overflow-y: auto;
+            box-shadow: 2px 0 16px rgba(0, 0, 0, 0.6);
+            z-index: 10;
+            border-right: 1px solid #2a2f3a;
+        }
+
+        .sidebar .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #f0f3fa;
+            margin-bottom: 32px;
+        }
+        .sidebar .logo span {
+            color: #d946ef; /* fucsia */
+        }
+
+        .sidebar .seccion-titulo {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7b8799;
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+
+        .sidebar .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            color: #b1bace;
+            font-weight: 500;
+            font-size: 15px;
+            transition: 0.2s;
+            margin-bottom: 2px;
+            cursor: default;
+        }
+        .sidebar .nav-item i {
+            width: 22px;
+            font-size: 1.1rem;
+            color: #7b8799;
+        }
+        .sidebar .nav-item.active {
+            background: #232b36;
+            color: white;
+            box-shadow: 0 2px 6px rgba(217, 70, 239, 0.08);
+        }
+        .sidebar .nav-item.active i {
+            color: #d946ef;
+        }
+        .sidebar .nav-item:not(.active):hover {
+            background: #1e2630;
+            color: #eef2f6;
+        }
+
+        .sidebar .spacer {
+            flex: 1;
+        }
+
+        /* user card — fucsia + oscuro */
+        .sidebar .user-card {
+            background: #0e131b;
+            padding: 14px 16px;
+            border-radius: 16px;
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #2a2f3a;
+        }
+        .sidebar .user-card .avatar {
+            background: #d946ef;
+            width: 44px;
+            height: 44px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: #0b0e14;
+        }
+        .sidebar .user-card .user-info .name {
+            font-weight: 600;
+            color: white;
+            font-size: 15px;
+        }
+        .sidebar .user-card .user-info .badge {
+            font-size: 12px;
+            color: #b1bace;
+            background: #1e2630;
+            padding: 2px 12px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-top: 2px;
+        }
+
+        /* ---------- MAIN (scroll) fondo oscuro ---------- */
+        .main {
+            margin-left: 280px;
+            flex: 1;
+            padding: 32px 40px 60px 40px;
+            background: #0f141c;
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+        .top-bar h1 {
+            font-weight: 600;
+            font-size: 26px;
+            color: #f0f3fa;
+            letter-spacing: -0.3px;
+        }
+        .top-bar .acciones {
+            display: flex;
+            gap: 18px;
+            color: #9aa4b6;
+        }
+        .top-bar .acciones i {
+            font-size: 1.3rem;
+            cursor: default;
+            transition: 0.2s;
+        }
+        .top-bar .acciones i:hover {
+            color: #d946ef;
+        }
+
+        /* Continuar card */
+        .continuar-card {
+            background: #171f2a;
+            padding: 18px 24px;
+            border-radius: 20px;
+            border: 1px solid #2a303c;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        .continuar-card .left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .continuar-card .left i {
+            font-size: 1.8rem;
+            color: #d946ef;
+            background: #231b2b;
+            padding: 10px;
+            border-radius: 14px;
+        }
+        .continuar-card .left .info .titulo {
+            color: #f0f3fa;
+            font-size: 17px;
+        }
+        .continuar-card .left .info .subtitulo {
+            color: #9aa4b6;
+            font-size: 14px;
+        }
+        .continuar-card .buscador {
+            background: #1e2630;
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: #b1bace;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            border: 1px solid #2f3643;
+        }
+        .continuar-card .buscador i {
+            color: #7b8799;
+        }
+
+        /* módulos grid */
+        .modulos-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .modulo-item {
+            background: #141b25;
+            border-radius: 14px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #232b36;
+            transition: 0.15s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .modulo-item:hover {
+            border-color: #d946ef66;
+            background: #1a212d;
+        }
+
+        .modulo-item .modulo-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .modulo-item .modulo-info .numero {
+            font-weight: 600;
+            color: #7b8799;
+            font-size: 15px;
+            min-width: 32px;
+        }
+        .modulo-item .modulo-info .nombre {
+            font-weight: 500;
+            color: #eef2f6;
+            font-size: 15px;
+        }
+
+        .modulo-item .estado {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .modulo-item .estado .detalle {
+            font-size: 14px;
+            color: #b1bace;
+            background: #1e2630;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .modulo-item .estado .porcentaje {
+            font-weight: 700;
+            font-size: 15px;
+            min-width: 60px;
+            text-align: right;
+        }
+        .modulo-item .estado .porcentaje.completo {
+            color: #4ade80; /* verde brillante */
+        }
+
+        .modulo-item .progress-bar {
+            width: 80px;
+            height: 6px;
+            background: #2a303c;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .modulo-item .progress-bar .fill {
+            height: 100%;
+            background: #4ade80; /* verde */
+            border-radius: 20px;
+            width: 100%;
+        }
+
+        /* evaluación general */
+        .evaluacion-general {
+            margin-top: 24px;
+            background: #141b25;
+            border-radius: 20px;
+            padding: 18px 24px;
+            border: 1px solid #232b36;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .evaluacion-general .label {
+            font-weight: 600;
+            color: #f0f3fa;
+            font-size: 16px;
+        }
+        .evaluacion-general .promedio {
+            background: #1e2a2f;
+            color: #4ade80;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 15px;
+            border: 1px solid #2f4540;
+        }
+
+        .hr-light {
+            border: none;
+            border-top: 1px solid #232b36;
+            margin: 20px 0 16px 0;
+        }
+
+        /* pie de info */
+        .footer-info {
+            margin-top: 12px;
+            color: #5e6a7a;
+            font-size: 13px;
+            border-top: 1px solid #1e2630;
+            padding-top: 16px;
+            display: flex;
+            gap: 24px;
+        }
+        .footer-info i {
+            color: #4ade80;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 220px;
+                padding: 20px 14px;
+            }
+            .main {
+                margin-left: 220px;
+                padding: 24px 16px;
+            }
+            .modulo-item {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .continuar-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+            }
+        }
+        @media (max-width: 550px) {
+            .sidebar {
+                display: none;
+            }
+            .main {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SIDEBAR FIJA · oscura + fucsia -->
+    <aside class="sidebar">
+        <div class="logo">ztu<span>dia</span></div>
+
+        <div class="seccion-titulo">Secciones</div>
+        <div class="nav-item active">
+            <i class="fas fa-th-large"></i> Dashboard
+        </div>
+        <div class="nav-item">
+            <i class="fas fa-book-open"></i> Mis cursos
+        </div>
+        <div class="nav-item">
+            <i class="fas fa-chart-line"></i> Progreso
+        </div>
+        <div class="nav-item">
+            <i class="fas fa-calendar-alt"></i> Calendario
+        </div>
+        <div class="nav-item">
+            <i class="fas fa-cog"></i> Ajustes
+        </div>
+
+        <div class="spacer"></div>
+
+        <!-- usuario: nombre cambiado a "Anónimo" -->
+        <div class="user-card">
+            <div class="avatar">A</div>
+            <div class="user-info">
+                <div class="name">Anónimo</div>
+                <div class="badge">Ztuciante</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+        <div class="top-bar">
+            <h1>Evaluación diagnóstica</h1>
+            <div class="acciones">
+                <i class="far fa-bell"></i>
+                <i class="far fa-user-circle"></i>
+            </div>
+        </div>
+
+        <!-- Continuar -->
+        <div class="continuar-card">
+            <div class="left">
+                <i class="fas fa-play-circle"></i>
+                <div class="info">
+                    <div class="titulo">Continuar donde me quedé</div>
+                    <div class="subtitulo">1.1 - Conocer la historia de la ...</div>
+                </div>
+            </div>
+            <div class="buscador">
+                <i class="fas fa-search"></i> Buscar tema...
+            </div>
+        </div>
+
+        <!-- Temario -->
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
+            <span style="font-weight: 600; color: #f0f3fa; font-size: 18px;">Temario</span>
+            <span style="background: #1e2630; padding: 2px 14px; border-radius: 40px; font-size: 13px; color: #b1bace;">14 módulos</span>
+        </div>
+
+        <!-- LISTA DE 14 MÓDULOS · 100% verde -->
+        <div class="modulos-grid">
+            <!-- 1 -->
+            <div class="modulo-item">
+                <div class="modulo-info">
+                    <span class="numero">1</span>
+                    <span class="nombre">Introducción a la Programación Orientada a Objetos</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 8 de 10</span>
+                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                </div>
+            </div>
+            <!-- 2 -->
+            <div class="modulo-item">
+                <div class="modulo-info">
+                    <span class="numero">2</span>
+                    <span class="nombre">El principio de Abstracción</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 6 de 10</span>
+                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                </div>
+            </div>
+            <!-- 3 -->
+            <div class="modulo-item">
+                <div class="modulo-info">
+                    <span class="numero">3</span>
+                    <span class="nombre">Lenguaje de Modelado Unificado</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 8 de 10</span>
+                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                </div>
+            </div>
+            <!-- 4 -->
+            <div class="modulo-item">
+                <div class="modulo-info">
+                    <span class="numero">4</span>
+                    <span class="nombre">Creación de clases y objetos</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 7 de 10</span>
+                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                </div>
+            </div>
+            <!-- 5 -->
+            <div class="modulo-item">
+                <div class="modulo-info">
+                    <span class="numero">5</span>
+                    <span class="nombre">Uso de clases y objetos</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 8 de 10</span>
+                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                </div>
+            </div>
+            <!-- 6 -->
+            <div class="modulo-item">
+                <div class="modulo-info">
+                    <span class="numero">6</span>
+                    <span class="nombre">El principio de Encapsulamiento</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 7 de 10</span>
+                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                </div>
+            </div>
+            <!-- 7 -->
+            <div class="modulo-item">
+                <div class="modulo-info">
+                    <span class="numero">7</span>
+                    <span class="nombre">El principio de Herencia</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 6 de 7</span>
+                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                </div>
+            </div>
+            <!-- 8 -->
+            <div class="modulo-item">
+                <div class="modulo-info">
+                    <span class="numero">8</span>
+                    <span class="nombre">El principio de Polimorfismo</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 7 de 7</span>
+                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                </div>
+            </div>
+            <!-- 9 -->
+            <div class="modulo-item">
+                <div class="modulo-info">
+                    <span class="numero">9</span>
+                    <span class="nombre">Manejo de excepciones</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 7 de 7</span>
+                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                </div>
+            </div>
+            <!-- 10 -->
+            <div class="modulo-item">
+                <div class="modulo-info">
+                    <span class="numero">10</span>
+                    <span class="nombre">Creación de clases y objetos avanzados</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 7 de 9</span>
+                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                </div>
+            </div>
+            <!-- 11 -->
+            <div class="modulo-item">
+                <div class="modulo-info">
+                    <span class="numero">11</span>
+                    <span class="nombre">Manejo de colecciones y bibliotecas</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 0 de 6</span>
+                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                </div>
+            </div>
+            <!-- 12 -->
+            <div class="modulo-item">
+                <div class="modulo-info">
+                    <span class="numero">12</span>
+                    <span class="nombre">Introducción a los patrones de diseño</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 1 de 7</span>
+                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                </div>
+            </div>
+            <!-- 13 -->
+            <div class="modulo-item">
+                <div class="modulo-info">
+                    <span class="numero">13</span>
+                    <span class="nombre">Principios SOLID</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 0 de 5</span>
+                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                </div>
+            </div>
+            <!-- 14 -->
+            <div class="modulo-item">
+                <div class="modulo-info">
+                    <span class="numero">14</span>
+                    <span class="nombre">Buenas prácticas</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 0 de 7</span>
+                    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Evaluación general -->
+        <div class="evaluacion-general">
+            <span class="label">Evaluación general</span>
+            <span class="promedio">100% · 14/14</span>
+        </div>
+
+        <!-- footer info -->
+        <div class="footer-info">
+            <span><i class="far fa-check-circle"></i> 14 módulos completados</span>
+            <span><i class="far fa-clock"></i> Última actividad: hoy</span>
+        </div>
+    </main>
+</body>
+</html>
