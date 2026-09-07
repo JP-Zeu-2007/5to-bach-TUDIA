@@ -539,7 +539,19 @@
             <div class="modulo-item"><div class="modulo-info"><span class="numero">5</span><span class="nombre">Uso de clases y objetos</span></div><div class="estado"><span class="detalle">Aprobado: 8 de 10</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
             <div class="modulo-item"><div class="modulo-info"><span class="numero">6</span><span class="nombre">El principio de Encapsulamiento</span></div><div class="estado"><span class="detalle">Aprobado: 7 de 10</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
             <div class="modulo-item"><div class="modulo-info"><span class="numero">7</span><span class="nombre">El principio de Herencia</span></div><div class="estado"><span class="detalle">Aprobado: 6 de 7</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
-            <div class="modulo-item"><div class="modulo-info"><span class="numero">8</span><span class="nombre">El principio de Polimorfismo</span></div><div class="estado"><span class="detalle">Aprobado: 7 de 7</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
+            <!-- MÓDULO 8: abre galería con imágenes de Polimorfismo -->
+            <div class="modulo-item" id="modulo8">
+                <div class="modulo-info">
+                    <span class="numero">8</span>
+                    <span class="nombre">El principio de Polimorfismo</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 7 de 7</span>
+                    <div class="progress-bar"><div class="fill"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                    <span class="btn-evaluar"><i class="fas fa-images"></i> Galería</span>
+                </div>
+            </div>
             <!-- MÓDULO 9: abre galería con imágenes de Manejo de excepciones -->
             <div class="modulo-item" id="modulo9">
                 <div class="modulo-info">
@@ -630,7 +642,29 @@
         </div>
     </main>
 
-    <!-- ========== GALERÍA OVERLAY 1 (Módulo 9 - Manejo de excepciones) ========== -->
+    <!-- ========== GALERÍA OVERLAY 1 (Módulo 8 - Polimorfismo) ========== -->
+    <div class="galeria-overlay" id="galeriaOverlay8">
+        <button class="cerrar-galeria-overlay" id="cerrarOverlay8"><i class="fas fa-times"></i></button>
+        <div class="carousel-container">
+            <div id="carouselGaleria8" class="carousel slide" data-bs-ride="false">
+                <div class="carousel-indicators" id="indicadores8"></div>
+                <div class="carousel-inner" id="carouselInner8"></div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselGaleria8" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselGaleria8" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+            </div>
+        </div>
+        <div class="zoom-info">
+            <i class="fas fa-mouse-pointer"></i> Haz clic en la imagen para hacer zoom
+        </div>
+    </div>
+
+    <!-- ========== GALERÍA OVERLAY 2 (Módulo 9 - Manejo de excepciones) ========== -->
     <div class="galeria-overlay" id="galeriaOverlay9">
         <button class="cerrar-galeria-overlay" id="cerrarOverlay9"><i class="fas fa-times"></i></button>
         <div class="carousel-container">
@@ -652,7 +686,7 @@
         </div>
     </div>
 
-    <!-- ========== GALERÍA OVERLAY 2 (Módulo 10 - Clases y objetos avanzados) ========== -->
+    <!-- ========== GALERÍA OVERLAY 3 (Módulo 10 - Clases y objetos avanzados) ========== -->
     <div class="galeria-overlay" id="galeriaOverlay10">
         <button class="cerrar-galeria-overlay" id="cerrarOverlay10"><i class="fas fa-times"></i></button>
         <div class="carousel-container">
@@ -674,7 +708,7 @@
         </div>
     </div>
 
-    <!-- ========== GALERÍA OVERLAY 3 (Módulo 11 - Colecciones y bibliotecas) ========== -->
+    <!-- ========== GALERÍA OVERLAY 4 (Módulo 11 - Colecciones y bibliotecas) ========== -->
     <div class="galeria-overlay" id="galeriaOverlay11">
         <button class="cerrar-galeria-overlay" id="cerrarOverlay11"><i class="fas fa-times"></i></button>
         <div class="carousel-container">
@@ -696,7 +730,7 @@
         </div>
     </div>
 
-    <!-- ========== GALERÍA OVERLAY 4 (Módulo 12 - Patrones de diseño) ========== -->
+    <!-- ========== GALERÍA OVERLAY 5 (Módulo 12 - Patrones de diseño) ========== -->
     <div class="galeria-overlay" id="galeriaOverlay12">
         <button class="cerrar-galeria-overlay" id="cerrarOverlay12"><i class="fas fa-times"></i></button>
         <div class="carousel-container">
@@ -718,7 +752,7 @@
         </div>
     </div>
 
-    <!-- ========== GALERÍA OVERLAY 5 (Módulo 13 - SOLID) ========== -->
+    <!-- ========== GALERÍA OVERLAY 6 (Módulo 13 - SOLID) ========== -->
     <div class="galeria-overlay" id="galeriaOverlay13">
         <button class="cerrar-galeria-overlay" id="cerrarOverlay13"><i class="fas fa-times"></i></button>
         <div class="carousel-container">
@@ -740,7 +774,7 @@
         </div>
     </div>
 
-    <!-- ========== GALERÍA OVERLAY 6 (Módulo 14 - Buenas prácticas) ========== -->
+    <!-- ========== GALERÍA OVERLAY 7 (Módulo 14 - Buenas prácticas) ========== -->
     <div class="galeria-overlay" id="galeriaOverlay14">
         <button class="cerrar-galeria-overlay" id="cerrarOverlay14"><i class="fas fa-times"></i></button>
         <div class="carousel-container">
@@ -769,6 +803,25 @@
         (function() {
             // ========== CONFIGURACIÓN DE GALERÍAS ==========
             const galerias = [
+                {
+                    id: 8,
+                    nombre: 'Polimorfismo',
+                    imagenes: [
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1788665415/7_vw2j7c.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1788665406/2_jvujvd.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1788665404/6_bioy6g.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1788665404/5_rtuwir.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1788665404/4_bpbxah.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1788665404/1_avqvkj.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1788665403/3_zqtr1j.jpg"
+                    ],
+                    overlayId: 'galeriaOverlay8',
+                    cerrarId: 'cerrarOverlay8',
+                    carouselId: 'carouselGaleria8',
+                    innerId: 'carouselInner8',
+                    indicadoresId: 'indicadores8',
+                    moduloId: 'modulo8'
+                },
                 {
                     id: 9,
                     nombre: 'Manejo de excepciones',
