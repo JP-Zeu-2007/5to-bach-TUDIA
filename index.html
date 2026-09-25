@@ -534,9 +534,33 @@
         <div class="modulos-grid">
             <div class="modulo-item"><div class="modulo-info"><span class="numero">1</span><span class="nombre">Introducción a la Programación Orientada a Objetos</span></div><div class="estado"><span class="detalle">Aprobado: 8 de 10</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
             <div class="modulo-item"><div class="modulo-info"><span class="numero">2</span><span class="nombre">El principio de Abstracción</span></div><div class="estado"><span class="detalle">Aprobado: 6 de 10</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
-            <div class="modulo-item"><div class="modulo-info"><span class="numero">3</span><span class="nombre">Lenguaje de Modelado Unificado</span></div><div class="estado"><span class="detalle">Aprobado: 8 de 10</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
+            <!-- MÓDULO 3: abre galería con imágenes de UML -->
+            <div class="modulo-item" id="modulo3">
+                <div class="modulo-info">
+                    <span class="numero">3</span>
+                    <span class="nombre">Lenguaje de Modelado Unificado</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 8 de 10</span>
+                    <div class="progress-bar"><div class="fill"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                    <span class="btn-evaluar"><i class="fas fa-images"></i> Galería</span>
+                </div>
+            </div>
             <div class="modulo-item"><div class="modulo-info"><span class="numero">4</span><span class="nombre">Creación de clases y objetos</span></div><div class="estado"><span class="detalle">Aprobado: 7 de 10</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
-            <div class="modulo-item"><div class="modulo-info"><span class="numero">5</span><span class="nombre">Uso de clases y objetos</span></div><div class="estado"><span class="detalle">Aprobado: 8 de 10</span><div class="progress-bar"><div class="fill"></div></div><span class="porcentaje completo">100%</span></div></div>
+            <!-- MÓDULO 5: abre galería con imágenes de Uso de clases y objetos -->
+            <div class="modulo-item" id="modulo5">
+                <div class="modulo-info">
+                    <span class="numero">5</span>
+                    <span class="nombre">Uso de clases y objetos</span>
+                </div>
+                <div class="estado">
+                    <span class="detalle">Aprobado: 8 de 10</span>
+                    <div class="progress-bar"><div class="fill"></div></div>
+                    <span class="porcentaje completo">100%</span>
+                    <span class="btn-evaluar"><i class="fas fa-images"></i> Galería</span>
+                </div>
+            </div>
             <!-- MÓDULO 6: abre galería con imágenes de Encapsulamiento -->
             <div class="modulo-item" id="modulo6">
                 <div class="modulo-info">
@@ -666,7 +690,51 @@
         </div>
     </main>
 
-    <!-- ========== GALERÍA OVERLAY 1 (Módulo 6 - Encapsulamiento) ========== -->
+    <!-- ========== GALERÍA OVERLAY 1 (Módulo 3 - UML) ========== -->
+    <div class="galeria-overlay" id="galeriaOverlay3">
+        <button class="cerrar-galeria-overlay" id="cerrarOverlay3"><i class="fas fa-times"></i></button>
+        <div class="carousel-container">
+            <div id="carouselGaleria3" class="carousel slide" data-bs-ride="false">
+                <div class="carousel-indicators" id="indicadores3"></div>
+                <div class="carousel-inner" id="carouselInner3"></div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselGaleria3" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselGaleria3" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+            </div>
+        </div>
+        <div class="zoom-info">
+            <i class="fas fa-mouse-pointer"></i> Haz clic en la imagen para hacer zoom
+        </div>
+    </div>
+
+    <!-- ========== GALERÍA OVERLAY 2 (Módulo 5 - Uso de clases y objetos) ========== -->
+    <div class="galeria-overlay" id="galeriaOverlay5">
+        <button class="cerrar-galeria-overlay" id="cerrarOverlay5"><i class="fas fa-times"></i></button>
+        <div class="carousel-container">
+            <div id="carouselGaleria5" class="carousel slide" data-bs-ride="false">
+                <div class="carousel-indicators" id="indicadores5"></div>
+                <div class="carousel-inner" id="carouselInner5"></div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselGaleria5" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselGaleria5" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+            </div>
+        </div>
+        <div class="zoom-info">
+            <i class="fas fa-mouse-pointer"></i> Haz clic en la imagen para hacer zoom
+        </div>
+    </div>
+
+    <!-- ========== GALERÍA OVERLAY 3 (Módulo 6 - Encapsulamiento) ========== -->
     <div class="galeria-overlay" id="galeriaOverlay6">
         <button class="cerrar-galeria-overlay" id="cerrarOverlay6"><i class="fas fa-times"></i></button>
         <div class="carousel-container">
@@ -688,7 +756,7 @@
         </div>
     </div>
 
-    <!-- ========== GALERÍA OVERLAY 2 (Módulo 7 - Herencia) ========== -->
+    <!-- ========== GALERÍA OVERLAY 4 (Módulo 7 - Herencia) ========== -->
     <div class="galeria-overlay" id="galeriaOverlay7">
         <button class="cerrar-galeria-overlay" id="cerrarOverlay7"><i class="fas fa-times"></i></button>
         <div class="carousel-container">
@@ -710,7 +778,7 @@
         </div>
     </div>
 
-    <!-- ========== GALERÍA OVERLAY 3 (Módulo 8 - Polimorfismo) ========== -->
+    <!-- ========== GALERÍA OVERLAY 5 (Módulo 8 - Polimorfismo) ========== -->
     <div class="galeria-overlay" id="galeriaOverlay8">
         <button class="cerrar-galeria-overlay" id="cerrarOverlay8"><i class="fas fa-times"></i></button>
         <div class="carousel-container">
@@ -732,7 +800,7 @@
         </div>
     </div>
 
-    <!-- ========== GALERÍA OVERLAY 4 (Módulo 9 - Manejo de excepciones) ========== -->
+    <!-- ========== GALERÍA OVERLAY 6 (Módulo 9 - Manejo de excepciones) ========== -->
     <div class="galeria-overlay" id="galeriaOverlay9">
         <button class="cerrar-galeria-overlay" id="cerrarOverlay9"><i class="fas fa-times"></i></button>
         <div class="carousel-container">
@@ -754,7 +822,7 @@
         </div>
     </div>
 
-    <!-- ========== GALERÍA OVERLAY 5 (Módulo 10 - Clases y objetos avanzados) ========== -->
+    <!-- ========== GALERÍA OVERLAY 7 (Módulo 10 - Clases y objetos avanzados) ========== -->
     <div class="galeria-overlay" id="galeriaOverlay10">
         <button class="cerrar-galeria-overlay" id="cerrarOverlay10"><i class="fas fa-times"></i></button>
         <div class="carousel-container">
@@ -776,7 +844,7 @@
         </div>
     </div>
 
-    <!-- ========== GALERÍA OVERLAY 6 (Módulo 11 - Colecciones y bibliotecas) ========== -->
+    <!-- ========== GALERÍA OVERLAY 8 (Módulo 11 - Colecciones y bibliotecas) ========== -->
     <div class="galeria-overlay" id="galeriaOverlay11">
         <button class="cerrar-galeria-overlay" id="cerrarOverlay11"><i class="fas fa-times"></i></button>
         <div class="carousel-container">
@@ -798,7 +866,7 @@
         </div>
     </div>
 
-    <!-- ========== GALERÍA OVERLAY 7 (Módulo 12 - Patrones de diseño) ========== -->
+    <!-- ========== GALERÍA OVERLAY 9 (Módulo 12 - Patrones de diseño) ========== -->
     <div class="galeria-overlay" id="galeriaOverlay12">
         <button class="cerrar-galeria-overlay" id="cerrarOverlay12"><i class="fas fa-times"></i></button>
         <div class="carousel-container">
@@ -820,7 +888,7 @@
         </div>
     </div>
 
-    <!-- ========== GALERÍA OVERLAY 8 (Módulo 13 - SOLID) ========== -->
+    <!-- ========== GALERÍA OVERLAY 10 (Módulo 13 - SOLID) ========== -->
     <div class="galeria-overlay" id="galeriaOverlay13">
         <button class="cerrar-galeria-overlay" id="cerrarOverlay13"><i class="fas fa-times"></i></button>
         <div class="carousel-container">
@@ -842,7 +910,7 @@
         </div>
     </div>
 
-    <!-- ========== GALERÍA OVERLAY 9 (Módulo 14 - Buenas prácticas) ========== -->
+    <!-- ========== GALERÍA OVERLAY 11 (Módulo 14 - Buenas prácticas) ========== -->
     <div class="galeria-overlay" id="galeriaOverlay14">
         <button class="cerrar-galeria-overlay" id="cerrarOverlay14"><i class="fas fa-times"></i></button>
         <div class="carousel-container">
@@ -871,6 +939,48 @@
         (function() {
             // ========== CONFIGURACIÓN DE GALERÍAS ==========
             const galerias = [
+                {
+                    id: 3,
+                    nombre: 'Lenguaje de Modelado Unificado',
+                    imagenes: [
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301873/9_yk6wrr.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301871/7_mqodml.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301871/6_hygdpv.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301870/5_slkjv7.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301869/4_wu20wa.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301869/3_yldxep.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301869/2_direup.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301868/1_ep0z4s.jpg"
+                    ],
+                    overlayId: 'galeriaOverlay3',
+                    cerrarId: 'cerrarOverlay3',
+                    carouselId: 'carouselGaleria3',
+                    innerId: 'carouselInner3',
+                    indicadoresId: 'indicadores3',
+                    moduloId: 'modulo3'
+                },
+                {
+                    id: 5,
+                    nombre: 'Uso de clases y objetos',
+                    imagenes: [
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301017/10_bs0stu.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301017/9_iotgny.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301016/8_pou8jg.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301016/7_m0dhjx.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301015/6_rucie5.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301014/5_lj81fp.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301014/4_ck48g9.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301014/3_p2t0h8.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301013/1_xoava4.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790301013/2_iduq1w.jpg"
+                    ],
+                    overlayId: 'galeriaOverlay5',
+                    cerrarId: 'cerrarOverlay5',
+                    carouselId: 'carouselGaleria5',
+                    innerId: 'carouselInner5',
+                    indicadoresId: 'indicadores5',
+                    moduloId: 'modulo5'
+                },
                 {
                     id: 6,
                     nombre: 'Encapsulamiento',
@@ -958,7 +1068,8 @@
                         "https://res.cloudinary.com/dmis07evg/image/upload/v1788204259/4_ckuxzq.jpg",
                         "https://res.cloudinary.com/dmis07evg/image/upload/v1788204258/3_imlkyh.jpg",
                         "https://res.cloudinary.com/dmis07evg/image/upload/v1788204258/1_ryhly5.jpg",
-                        "https://res.cloudinary.com/dmis07evg/image/upload/v1788204258/2_mr73ag.jpg"
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1788204258/2_mr73ag.jpg",
+                        "https://res.cloudinary.com/dmis07evg/image/upload/v1790300558/11_adldey.jpg"
                     ],
                     overlayId: 'galeriaOverlay10',
                     cerrarId: 'cerrarOverlay10',
